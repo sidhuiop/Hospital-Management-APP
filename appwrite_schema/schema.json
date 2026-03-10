@@ -1,0 +1,648 @@
+{
+  "databaseId": "homa_db",
+  "databaseName": "HOMA Database",
+  "collections": [
+    {
+      "collectionId": "users",
+      "name": "Users",
+      "permissions": [
+        "read(\"any\")",
+        "create(\"users\")",
+        "update(\"users\")",
+        "delete(\"users\")"
+      ],
+      "attributes": [
+        {
+          "key": "userId",
+          "type": "string",
+          "size": 36,
+          "required": true
+        },
+        {
+          "key": "name",
+          "type": "string",
+          "size": 100,
+          "required": true
+        },
+        {
+          "key": "email",
+          "type": "string",
+          "size": 254,
+          "required": true
+        },
+        {
+          "key": "phone",
+          "type": "string",
+          "size": 20,
+          "required": false
+        },
+        {
+          "key": "role",
+          "type": "enum",
+          "elements": [
+            "patient",
+            "doctor",
+            "admin"
+          ],
+          "required": true
+        },
+        {
+          "key": "profileImageId",
+          "type": "string",
+          "size": 36,
+          "required": false
+        },
+        {
+          "key": "isActive",
+          "type": "boolean",
+          "required": true,
+          "default": true
+        },
+        {
+          "key": "createdAt",
+          "type": "datetime",
+          "required": true
+        }
+      ],
+      "indexes": [
+        {
+          "key": "idx_email",
+          "type": "unique",
+          "attributes": [
+            "email"
+          ]
+        },
+        {
+          "key": "idx_role",
+          "type": "key",
+          "attributes": [
+            "role"
+          ]
+        }
+      ]
+    },
+    {
+      "collectionId": "clinics",
+      "name": "Clinics",
+      "permissions": [
+        "read(\"any\")"
+      ],
+      "attributes": [
+        {
+          "key": "name",
+          "type": "string",
+          "size": 150,
+          "required": true
+        },
+        {
+          "key": "address",
+          "type": "string",
+          "size": 500,
+          "required": true
+        },
+        {
+          "key": "city",
+          "type": "string",
+          "size": 100,
+          "required": true
+        },
+        {
+          "key": "phone",
+          "type": "string",
+          "size": 20,
+          "required": false
+        },
+        {
+          "key": "adminId",
+          "type": "string",
+          "size": 36,
+          "required": true
+        },
+        {
+          "key": "isActive",
+          "type": "boolean",
+          "required": true,
+          "default": true
+        }
+      ],
+      "indexes": [
+        {
+          "key": "idx_city",
+          "type": "key",
+          "attributes": [
+            "city"
+          ]
+        }
+      ]
+    },
+    {
+      "collectionId": "doctors",
+      "name": "Doctors",
+      "permissions": [
+        "read(\"any\")"
+      ],
+      "attributes": [
+        {
+          "key": "userId",
+          "type": "string",
+          "size": 36,
+          "required": true
+        },
+        {
+          "key": "name",
+          "type": "string",
+          "size": 100,
+          "required": true
+        },
+        {
+          "key": "specialization",
+          "type": "string",
+          "size": 100,
+          "required": true
+        },
+        {
+          "key": "clinicId",
+          "type": "string",
+          "size": 36,
+          "required": true
+        },
+        {
+          "key": "availableSlots",
+          "type": "string",
+          "size": 2000,
+          "required": false
+        },
+        {
+          "key": "consultationFee",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "key": "bio",
+          "type": "string",
+          "size": 1000,
+          "required": false
+        },
+        {
+          "key": "rating",
+          "type": "double",
+          "required": false,
+          "default": 0
+        },
+        {
+          "key": "isVerified",
+          "type": "boolean",
+          "required": true,
+          "default": false
+        }
+      ],
+      "indexes": [
+        {
+          "key": "idx_specialization",
+          "type": "key",
+          "attributes": [
+            "specialization"
+          ]
+        },
+        {
+          "key": "idx_clinic",
+          "type": "key",
+          "attributes": [
+            "clinicId"
+          ]
+        },
+        {
+          "key": "idx_verified",
+          "type": "key",
+          "attributes": [
+            "isVerified"
+          ]
+        }
+      ]
+    },
+    {
+      "collectionId": "appointments",
+      "name": "Appointments",
+      "permissions": [
+        "create(\"users\")"
+      ],
+      "attributes": [
+        {
+          "key": "patientId",
+          "type": "string",
+          "size": 36,
+          "required": true
+        },
+        {
+          "key": "doctorId",
+          "type": "string",
+          "size": 36,
+          "required": true
+        },
+        {
+          "key": "clinicId",
+          "type": "string",
+          "size": 36,
+          "required": true
+        },
+        {
+          "key": "date",
+          "type": "datetime",
+          "required": true
+        },
+        {
+          "key": "slot",
+          "type": "string",
+          "size": 20,
+          "required": true
+        },
+        {
+          "key": "status",
+          "type": "enum",
+          "elements": [
+            "pending",
+            "confirmed",
+            "rejected",
+            "completed",
+            "cancelled"
+          ],
+          "required": true,
+          "default": "pending"
+        },
+        {
+          "key": "paymentId",
+          "type": "string",
+          "size": 36,
+          "required": false
+        },
+        {
+          "key": "notes",
+          "type": "string",
+          "size": 1000,
+          "required": false
+        },
+        {
+          "key": "videoChannel",
+          "type": "string",
+          "size": 100,
+          "required": false
+        },
+        {
+          "key": "lockedUntil",
+          "type": "datetime",
+          "required": false
+        }
+      ],
+      "indexes": [
+        {
+          "key": "idx_patient_status",
+          "type": "key",
+          "attributes": [
+            "patientId",
+            "status"
+          ]
+        },
+        {
+          "key": "idx_doctor_date",
+          "type": "key",
+          "attributes": [
+            "doctorId",
+            "date"
+          ]
+        },
+        {
+          "key": "idx_doctor_slot",
+          "type": "key",
+          "attributes": [
+            "doctorId",
+            "slot",
+            "date"
+          ]
+        }
+      ]
+    },
+    {
+      "collectionId": "encounters",
+      "name": "Encounters",
+      "permissions": [],
+      "attributes": [
+        {
+          "key": "appointmentId",
+          "type": "string",
+          "size": 36,
+          "required": true
+        },
+        {
+          "key": "doctorId",
+          "type": "string",
+          "size": 36,
+          "required": true
+        },
+        {
+          "key": "patientId",
+          "type": "string",
+          "size": 36,
+          "required": true
+        },
+        {
+          "key": "diagnosis",
+          "type": "string",
+          "size": 2000,
+          "required": true
+        },
+        {
+          "key": "prescription",
+          "type": "string",
+          "size": 3000,
+          "required": false
+        },
+        {
+          "key": "prescriptionFileId",
+          "type": "string",
+          "size": 36,
+          "required": false
+        },
+        {
+          "key": "followUpDate",
+          "type": "datetime",
+          "required": false
+        },
+        {
+          "key": "createdAt",
+          "type": "datetime",
+          "required": true
+        }
+      ],
+      "indexes": [
+        {
+          "key": "idx_patient_enc",
+          "type": "key",
+          "attributes": [
+            "patientId"
+          ]
+        },
+        {
+          "key": "idx_appt_enc",
+          "type": "key",
+          "attributes": [
+            "appointmentId"
+          ]
+        }
+      ]
+    },
+    {
+      "collectionId": "payments",
+      "name": "Payments",
+      "permissions": [],
+      "attributes": [
+        {
+          "key": "appointmentId",
+          "type": "string",
+          "size": 36,
+          "required": true
+        },
+        {
+          "key": "patientId",
+          "type": "string",
+          "size": 36,
+          "required": true
+        },
+        {
+          "key": "amount",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "key": "currency",
+          "type": "string",
+          "size": 10,
+          "required": true,
+          "default": "INR"
+        },
+        {
+          "key": "status",
+          "type": "enum",
+          "elements": [
+            "pending",
+            "success",
+            "failed",
+            "refunded"
+          ],
+          "required": true
+        },
+        {
+          "key": "gateway",
+          "type": "enum",
+          "elements": [
+            "razorpay",
+            "stripe"
+          ],
+          "required": true
+        },
+        {
+          "key": "gatewayOrderId",
+          "type": "string",
+          "size": 100,
+          "required": false
+        },
+        {
+          "key": "gatewayPaymentId",
+          "type": "string",
+          "size": 100,
+          "required": false
+        },
+        {
+          "key": "gatewaySignature",
+          "type": "string",
+          "size": 500,
+          "required": false
+        },
+        {
+          "key": "createdAt",
+          "type": "datetime",
+          "required": true
+        }
+      ],
+      "indexes": [
+        {
+          "key": "idx_pay_appt",
+          "type": "key",
+          "attributes": [
+            "appointmentId"
+          ]
+        },
+        {
+          "key": "idx_pay_patient",
+          "type": "key",
+          "attributes": [
+            "patientId"
+          ]
+        },
+        {
+          "key": "idx_pay_status",
+          "type": "key",
+          "attributes": [
+            "status"
+          ]
+        }
+      ]
+    },
+    {
+      "collectionId": "reviews",
+      "name": "Reviews",
+      "permissions": [
+        "create(\"users\")"
+      ],
+      "attributes": [
+        {
+          "key": "doctorId",
+          "type": "string",
+          "size": 36,
+          "required": true
+        },
+        {
+          "key": "patientId",
+          "type": "string",
+          "size": 36,
+          "required": true
+        },
+        {
+          "key": "appointmentId",
+          "type": "string",
+          "size": 36,
+          "required": true
+        },
+        {
+          "key": "rating",
+          "type": "integer",
+          "required": true,
+          "min": 1,
+          "max": 5
+        },
+        {
+          "key": "comment",
+          "type": "string",
+          "size": 1000,
+          "required": false
+        },
+        {
+          "key": "createdAt",
+          "type": "datetime",
+          "required": true
+        }
+      ],
+      "indexes": [
+        {
+          "key": "idx_doctor_reviews",
+          "type": "key",
+          "attributes": [
+            "doctorId"
+          ]
+        },
+        {
+          "key": "idx_one_review",
+          "type": "unique",
+          "attributes": [
+            "doctorId",
+            "patientId",
+            "appointmentId"
+          ]
+        }
+      ]
+    },
+    {
+      "collectionId": "reports",
+      "name": "Reports",
+      "permissions": [],
+      "attributes": [
+        {
+          "key": "period",
+          "type": "string",
+          "size": 10,
+          "required": true
+        },
+        {
+          "key": "totalRevenue",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "key": "totalAppointments",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "key": "completedCount",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "key": "cancelledCount",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "key": "topDoctorId",
+          "type": "string",
+          "size": 36,
+          "required": false
+        },
+        {
+          "key": "generatedAt",
+          "type": "datetime",
+          "required": true
+        }
+      ],
+      "indexes": [
+        {
+          "key": "idx_report_period",
+          "type": "unique",
+          "attributes": [
+            "period"
+          ]
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "buckets": [
+      {
+        "bucketId": "profile_images",
+        "name": "Profile Images",
+        "permissions": [
+          "read(\"any\")",
+          "create(\"users\")",
+          "update(\"users\")"
+        ],
+        "maximumFileSize": 5242880,
+        "allowedFileExtensions": [
+          "jpg",
+          "jpeg",
+          "png",
+          "webp"
+        ]
+      },
+      {
+        "bucketId": "prescriptions",
+        "name": "Prescriptions",
+        "permissions": [],
+        "maximumFileSize": 10485760,
+        "allowedFileExtensions": [
+          "pdf"
+        ]
+      },
+      {
+        "bucketId": "lab_reports",
+        "name": "Lab Reports",
+        "permissions": [],
+        "maximumFileSize": 20971520,
+        "allowedFileExtensions": [
+          "pdf",
+          "jpg",
+          "jpeg",
+          "png"
+        ]
+      }
+    ]
+  }
+}

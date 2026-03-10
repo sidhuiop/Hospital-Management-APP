@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: hospital_management-backend
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 25MB
+
+server:
+  port: 8080
+  error:
+    include-message: always
+
+# Appwrite
+appwrite:
+  endpoint: ${APPWRITE_ENDPOINT:https://cloud.appwrite.io/v1}
+  project-id: ${APPWRITE_PROJECT_ID}
+  api-key: ${APPWRITE_API_KEY}
+
+# Razorpay
+razorpay:
+  key-id: ${RAZORPAY_KEY_ID}
+  key-secret: ${RAZORPAY_KEY_SECRET}
+
+# OneSignal
+onesignal:
+  app-id: ${ONESIGNAL_APP_ID}
+  api-key: ${ONESIGNAL_API_KEY}
+
+# Agora
+agora:
+  app-id: ${AGORA_APP_ID}
+  app-cert: ${AGORA_APP_CERT}
+
+# Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+# Logging
+logging:
+  level:
+    com.homa: DEBUG
+    org.springframework.security: INFO
